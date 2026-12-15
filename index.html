@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinematics Engine — Похідні в русі</title>
+<link rel="stylesheet" href="style.css">
+<meta name="author" content="Valentyn Yemchuk">
+<style>
+.brand{display:grid;gap:3px}
+.credit{color:#ced7e3;font:13px r,Arial,sans-serif;letter-spacing:.35px;white-space:nowrap}
+.credit b{font-weight:400;color:var(--y)}
+@media(max-width:600px),(max-height:540px){.credit{font-size:10px;letter-spacing:0}.brand{gap:1px}}
+@media(max-width:365px){header{padding:0 5px}.credit{font-size:9px}}
+</style>
+<body>
+<div id="scene"></div><div id="shade"></div>
+<header><div class="brand"><strong><i></i>KINEMATICS <em>ENGINE</em></strong><div class="credit" lang="en"><b>Creator</b> Valentyn Yemchuk</div></div>
+<div class="row"><button id="defend" aria-expanded="false" title="Режим демонстрації для захисту"><b data-lucide="presentation"></b>Захист<span>проєкту</span></button><button id="cam"><b data-lucide="video"></b><span>Кінематографічна</span><b data-lucide="chevron-down"></b></button>
+<button id="vectors"><b data-lucide="move-up-right"></b><span>Вектори</span><u></u></button>
+<button id="gear" title="Якість графіки"><b data-lucide="settings"></b></button><button id="full" title="На весь екран"><b data-lucide="maximize"></b></button></div></header>
+<div id="menu" hidden></div>
+<section id="metrics"></section>
+<div id="phase"></div>
+<aside><div class="row title"><b data-lucide="activity"></b>Телеметрія<button id="hide" title="Згорнути"><b data-lucide="panel-right-close"></b></button></div>
+<nav><button>Графіки</button><button>Таблиця</button><button>Δt / FPS</button></nav>
+<article id="plots"></article><article hidden id="table"></article>
+<article hidden id="fps"><h3>Кінцеві різниці</h3>За один кадр авто долає відстань s(t + Δt) − s(t). Поділи її на час кадру, щоб отримати середню швидкість.
+<p>v ≈ (s(t + Δt) − s(t)) / Δt</p>
+<label>Час t, с <input id="probe" value="2" type="number" min="0" step="0.01"></label>
+<label>Крок Δt <select id="step"><option value=".5">0.5 с</option><option value=".1">0.1 с</option><option value=".0167" selected>0.0167 с · ≈ 60 FPS</option><option value=".01">0.01 с</option></select></label>
+<div id="result"></div>Що менший крок Δt, то ближче нахил січної до нахилу дотичної — миттєвої швидкості.</article></aside>
+<button id="show" title="Телеметрія"><b data-lucide="activity"></b> Телеметрія</button>
+<footer><div class="row"><button id="play"></button><button id="reset" title="На старт"><b data-lucide="rotate-ccw"></b></button><div id="time"></div><div class="row speed"><button>0.25×</button><button class="active">1.0×</button></div></div>
+<div id="track"><input id="seek" aria-label="Час симуляції" type="range" min="0" max="8" step="0.01"><div id="marks"></div></div></footer>
+<div id="loader"><strong>KINEMATICS ENGINE // s(t) = -0.5t³ + 6t²</strong><p>ПОХІДНІ В ФІЗИЦІ ІГРОВОГО РУШІЯ</p><progress max="100" value="12"></progress></div>
+<script src="app.js"></script>
